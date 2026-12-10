@@ -36,6 +36,7 @@
         <li><a href="businesses.html" class="nav-link active">Businesses</a></li>
         <li><a href="reviews.html" class="nav-link">Reviews</a></li>
         <li><a href="qr-code.html" class="nav-link">QR Code Generator</a></li>
+        <li><a href="login.html" class="nav-link">Company Login</a></li>
         <li><a href="about.html" class="nav-link">About</a></li>
       </ul>
     </div>
@@ -57,7 +58,7 @@
 
       <!-- Search and Category Filter -->
       <section class="card" style="margin-bottom:24px;">
-        <div class="filter-bar" style="grid-template-columns: 1.5fr 1fr auto; margin-bottom:0;">
+        <div class="filter-bar" style="grid-template-columns: 1.5fr 1fr auto auto; margin-bottom:0;">
           <div class="form-group" style="margin-bottom:0;">
             <label for="businessSearchInput">Search Businesses</label>
             <input type="search" id="businessSearchInput" placeholder="Search by company name...">
@@ -70,6 +71,7 @@
             </select>
           </div>
 
+          <button type="button" id="onlyThreeRestaurantsBtn" class="btn btn-secondary">Show Only 3 Restaurants</button>
           <button type="button" id="resetBusinessFiltersBtn" class="btn btn-secondary">Reset</button>
         </div>
       </section>

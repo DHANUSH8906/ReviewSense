@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewSense | Company Login &amp; Restaurant Filter Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span>ReviewSense</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="businesses.html" class="nav-link">Businesses</a></li>
+        <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+        <li><a href="qr-code.html" class="nav-link">QR Code Generator</a></li>
+        <li><a href="login.html" class="nav-link active">Company Login</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Demo Notice -->
+      <div class="alert alert-info" role="note">
+        <div>
+          <strong>Demo Company Portal (Local Fake Login):</strong> Sign in with any of the 3 company IDs below to view and add that company's own data, or switch to the <strong>3 Restaurants Filter</strong> view.
+        </div>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="loginAlert" class="alert hidden" role="alert"></div>
+
+      <!-- SECTION 1: Fake Login Form + 3 Company Credentials -->
+      <section id="loginSection" class="booking-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h1 class="card-title" style="font-size:1.5rem;">Company Portal Login</h1>
+              <p class="card-subtitle">Enter your Company ID and Password to view your company's reviews.</p>
+            </div>
+            <span class="badge badge-indigo">3 Companies</span>
+          </div>
+
+          <form id="companyLoginForm" novalidate>
+            <div class="form-group">
+              <label for="companyIdInput">Company ID <span class="required-mark">*</span></label>
+              <input type="text" id="companyIdInput" placeholder="e.g., abc_rest" required>
+            </div>
+
+            <div class="form-group">
+              <label for="companyPasswordInput">Password <span class="required-mark">*</span></label>
+              <div style="display:flex; gap:8px;">
+                <input type="password" id="companyPasswordInput" placeholder="Enter company password" required>
+                <button type="button" id="togglePasswordBtn" class="btn btn-secondary btn-sm">Show</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Company Portal</button>
+          </form>
+        </div>
+
+        <!-- Demo Credentials Card -->
+        <aside class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Demo Company Accounts</h2>
+              <p class="card-subtitle">Click "Fill" to test each company's separate data.</p>
+            </div>
+          </div>
+
+          <div id="demoCredentialsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </aside>
+      </section>
+
+      <!-- SECTION 2: Logged-In Company Portal & Restaurant Filter -->
+      <section id="portalSection" class="hidden">
+        <!-- Portal Header -->
+        <div class="page-header">
+          <div>
+            <span class="badge badge-success" id="loggedInBadge">Logged In</span>
+            <h1 id="portalCompanyName" style="margin-top:6px;">Company Name</h1>
+            <p id="portalCompanySubtitle">Viewing company-specific customer feedback and analytics.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" id="tabMyCompanyBtn" class="btn btn-primary btn-sm">My Company Data</button>
+            <button type="button" id="tabRestaurantsFilterBtn" class="btn btn-secondary btn-sm">Filter: Show Only 3 Restaurants</button>
+            <button type="button" id="resetDemoDataBtn" class="btn btn-secondary btn-sm">Reset Demo Data</button>
+            <button type="button" id="companyLogoutBtn" class="btn btn-navy btn-sm">Logout</button>
+          </div>
+        </div>
+
+        <!-- VIEW A: Logged-In Company's Own Data + Entry Form -->
+        <div id="myCompanyView">
+          <!-- Company KPI Cards -->
+          <section class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-card">
+              <div class="stat-icon indigo">&#128172;</div>
+              <div>
+                <div class="stat-label">Company Reviews</div>
+                <div class="stat-value" id="companyStatReviews">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon gold">&#9733;</div>
+              <div>
+                <div class="stat-label">Average Rating</div>
+                <div class="stat-value" id="companyStatAvg">0.0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple">&#127942;</div>
+              <div>
+                <div class="stat-label">5-Star Reviews</div>
+                <div class="stat-value" id="companyStatFiveStar">0</div>
+              </div>
+            </div>
+          </section>
+
+          <div class="booking-layout">
+            <!-- Company Reviews List -->
+            <section>
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="myCompanyReviewsHeading">Reviews for Your Company</h2>
+                  <p class="card-subtitle">Only entries belonging to the logged-in Company ID are shown here.</p>
+                </div>
+              </div>
+              <div id="myCompanyReviewsList" class="reviews-grid" style="grid-template-columns: 1fr;"></div>
+            </section>
+
+            <!-- Add New Entry Form for the Logged-In Company -->
+            <aside class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Add Company Entry</h2>
+                  <p class="card-subtitle" id="addEntrySubtitle">Enter new feedback for this company.</p>
+                </div>
+              </div>
+
+              <form id="companyEntryForm">
+                <div class="form-group">
+                  <label for="entryCustomerName">Customer Name <span class="required-mark">*</span></label>
+                  <input type="text" id="entryCustomerName" placeholder="e.g., Karthik Rao" required>
+                </div>
+                <div class="form-group">
+                  <label for="entryService">Service / Dish Received <span class="required-mark">*</span></label>
+                  <input type="text" id="entryService" placeholder="e.g., Lunch Special" required>
+                </div>
+                <div class="form-group">
+                  <label for="entryRating">Star Rating <span class="required-mark">*</span></label>
+                  <select id="entryRating" required>
+                    <option value="5">5 Stars - Excellent</option>
+                    <option value="4">4 Stars - Very Good</option>
+                    <option value="3">3 Stars - Good</option>
+                    <option value="2">2 Stars - Fair</option>
+                    <option value="1">1 Star - Poor</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="entryFeedback">Feedback <span class="required-mark">*</span></label>
+                  <textarea id="entryFeedback" rows="3" placeholder="Enter customer feedback..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Save Entry for Company</button>
+              </form>
+            </aside>
+          </div>
+        </div>
+
+        <!-- VIEW B: Filtered Results — Show Only 3 Restaurants -->
+        <div id="restaurantsFilterView" class="hidden">
+          <section class="card" style="margin-bottom:24px;">
+            <div class="card-header" style="margin-bottom:12px;">
+              <div>
+                <h2 class="card-title">Filter Results: Restaurants Only</h2>
+                <p class="card-subtitle" id="filterStatusText">Showing only the 3 restaurants (excluding non-restaurant businesses).</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="filterOnly3RestaurantsBtn" class="btn btn-primary btn-sm">Show Only 3 Restaurants</button>
+                <button type="button" id="filterAllCompaniesBtn" class="btn btn-secondary btn-sm">Show All Companies (6)</button>
+              </div>
+            </div>
+
+            <div class="filter-bar" style="grid-template-columns: 1.5fr 1fr auto; margin-bottom:0;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="portalSearchInput">Search Restaurant or Review</label>
+                <input type="search" id="portalSearchInput" placeholder="Search by restaurant, customer, or dish...">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="portalRatingFilter">Star Rating</label>
+                <select id="portalRatingFilter">
+                  <option value="all">All Ratings</option>
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+              <button type="button" id="portalResetFilterBtn" class="btn btn-secondary">Reset</button>
+            </div>
+          </section>
+
+          <!-- Filtered Business Cards (Strictly 3 Restaurants when filter is active) -->
+          <h2 class="card-title" style="margin-bottom:12px;" id="filteredCompaniesHeading">3 Filtered Restaurants</h2>
+          <section id="filteredCompaniesGrid" class="businesses-grid" style="margin-bottom:28px;"></section>
+
+          <!-- Filtered Review Cards belonging to those businesses -->
+          <h2 class="card-title" style="margin-bottom:12px;" id="filteredReviewsHeading">Reviews for Filtered Restaurants</h2>
+          <section id="filteredReviewsGrid" class="reviews-grid"></section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 ReviewSense &mdash; Customer Review &amp; Feedback Management System</span>
+      <span>Built with HTML5, CSS3, Vanilla JS &amp; Supabase</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

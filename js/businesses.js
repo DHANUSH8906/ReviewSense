@@ -7,6 +7,7 @@
 
 let directoryBusinesses = [];
 let reviewsByBusinessId = {};
+let onlyThreeRestaurantsMode = false;
 
 document.addEventListener("DOMContentLoaded", function () {
   initDirectoryFilters();
@@ -83,6 +84,7 @@ function populateCategoryFilter() {
 function initDirectoryFilters() {
   const searchInput = document.getElementById("businessSearchInput");
   const categorySelect = document.getElementById("categoryFilterSelect");
+  const onlyThreeBtn = document.getElementById("onlyThreeRestaurantsBtn");
   const resetBtn = document.getElementById("resetBusinessFiltersBtn");
 
   if (searchInput) {
@@ -91,10 +93,19 @@ function initDirectoryFilters() {
   if (categorySelect) {
     categorySelect.addEventListener("change", renderBusinessesDirectory);
   }
+  if (onlyThreeBtn) {
+    onlyThreeBtn.addEventListener("click", function () {
+      onlyThreeRestaurantsMode = !onlyThreeRestaurantsMode;
+      onlyThreeBtn.className = onlyThreeRestaurantsMode ? "btn btn-primary" : "btn btn-secondary";
+      renderBusinessesDirectory();
+    });
+  }
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       if (searchInput) searchInput.value = "";
       if (categorySelect) categorySelect.value = "all";
+      onlyThreeRestaurantsMode = false;
+      if (onlyThreeBtn) onlyThreeBtn.className = "btn btn-secondary";
       renderBusinessesDirectory();
     });
   }
@@ -112,7 +123,14 @@ function renderBusinessesDirectory() {
   const matchingBusinesses = [];
   for (let i = 0; i < directoryBusinesses.length; i++) {
     const biz = directoryBusinesses[i];
-    if (selectedCategory !== "all" && (biz.category || "Other") !== selectedCategory) {
+    if (onlyThreeRestaurantsMode) {
+      if ((biz.category || "Other") !== "Restaurant & Dining") {
+        continue;
+      }
+      if (matchingBusinesses.length >= 3) {
+        break;
+      }
+    } else if (selectedCategory !== "all" && (biz.category || "Other") !== selectedCategory) {
       continue;
     }
     if (searchTerm && biz.business_name.toLowerCase().indexOf(searchTerm) === -1) {
