@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewSense | Customer Booking &amp; Feedback Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span>ReviewSense</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="businesses.html" class="nav-link">Businesses</a></li>
+        <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+        <li><a href="qr-code.html" class="nav-link">QR Code Generator</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-badge">Centralized Customer Experience Platform</span>
+        <h1>Share Your Service Booking &amp; Experience Feedback</h1>
+        <p>
+          ReviewSense helps businesses collect structured feedback, organize reviews accurately by company,
+          and improve service quality through real-time insights.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary">Open Analytics Dashboard</a>
+        <a href="qr-code.html" class="btn btn-outline-light">Generate QR Code</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      <!-- Configuration Warning Banner (shown only if Supabase keys are not yet configured) -->
+      <div id="configBanner" class="alert alert-warning hidden" role="alert"></div>
+
+      <!-- QR Code Auto-Detected Business Banner -->
+      <div id="qrDetectedBanner" class="alert alert-info hidden" role="status">
+        <div>
+          <strong>QR Code Detected:</strong> You are submitting feedback for
+          <strong id="qrBusinessDisplayName"></strong>.
+          <span class="field-hint" style="display:block; margin-top:4px;">
+            Your business details were automatically filled from the scanned QR code.
+          </span>
+        </div>
+        <button type="button" id="unlockBusinessBtn" class="btn btn-secondary btn-sm">Change Business</button>
+      </div>
+
+      <!-- Submission Status Banner -->
+      <div id="formAlert" class="alert hidden" role="alert"></div>
+
+      <div class="booking-layout">
+        <!-- Customer Booking and Feedback Form -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Customer Booking &amp; Feedback Form</h2>
+              <p class="card-subtitle">Fields marked with <span class="required-mark">*</span> are required.</p>
+            </div>
+            <span class="badge badge-indigo">5-Star Verified Form</span>
+          </div>
+
+          <form id="feedbackForm" novalidate>
+            <!-- Section 1: Customer Details -->
+            <h3 class="form-section-title">1. Customer Details</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="customerName">Customer Name <span class="required-mark">*</span></label>
+                <input type="text" id="customerName" name="customerName" placeholder="e.g., Priya Sharma" required>
+                <span class="field-error" id="customerNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customerEmail">Email Address <span class="required-mark">*</span></label>
+                <input type="email" id="customerEmail" name="customerEmail" placeholder="e.g., priya@example.com" required>
+                <span class="field-error" id="customerEmailError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="customerPhone">Phone Number</label>
+                <input type="tel" id="customerPhone" name="customerPhone" placeholder="e.g., +91 98765 43210 (optional)">
+                <span class="field-error" id="customerPhoneError"></span>
+              </div>
+            </div>
+
+            <!-- Section 2: Business Details -->
+            <h3 class="form-section-title">2. Business Details</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="businessName">Business / Company Name <span class="required-mark">*</span></label>
+                <input type="text" id="businessName" name="businessName" list="businessSuggestions" placeholder="e.g., ABC Restaurant" required>
+                <datalist id="businessSuggestions"></datalist>
+                <span class="field-hint">Extra spaces or capitalization differences are automatically grouped together.</span>
+                <span class="field-error" id="businessNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="businessCategory">Business Category</label>
+                <select id="businessCategory" name="businessCategory">
+                  <option value="Restaurant & Dining">Restaurant &amp; Dining</option>
+                  <option value="Hotel & Hospitality">Hotel &amp; Hospitality</option>
+                  <option value="Healthcare & Spa">Healthcare &amp; Spa</option>
+                  <option value="Retail & Electronics">Retail &amp; Electronics</option>
+                  <option value="Salon & Beauty">Salon &amp; Beauty</option>
+                  <option value="Education & Training">Education &amp; Training</option>
+                  <option value="Automotive">Automotive</option>
+                  <option value="Professional Services">Professional Services</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="businessCategoryError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="serviceReceived">Service or Product Received</label>
+                <input type="text" id="serviceReceived" name="serviceReceived" placeholder="e.g., Dinner Reservation, Laptop Repair, Spa Package">
+                <span class="field-error" id="serviceReceivedError"></span>
+              </div>
+            </div>
+
+            <!-- Section 3: Customer Feedback -->
+            <h3 class="form-section-title">3. Customer Feedback</h3>
+
+            <div class="form-group">
+              <label>Overall Experience &amp; 5-Star Rating <span class="required-mark">*</span></label>
+              <div class="star-rating-box" id="starRatingWidget">
+                <div class="star-buttons" role="radiogroup" aria-label="Star Rating from 1 to 5">
+                  <button type="button" class="star-btn" data-value="1" aria-label="1 Star">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="2" aria-label="2 Stars">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="3" aria-label="3 Stars">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="4" aria-label="4 Stars">&#9733;</button>
+                  <button type="button" class="star-btn" data-value="5" aria-label="5 Stars">&#9733;</button>
+                </div>
+                <span class="rating-label-text" id="ratingLabelText">Click a star to rate (1 to 5)</span>
+              </div>
+              <input type="hidden" id="ratingValue" name="rating" value="">
+              <span class="field-error" id="ratingError"></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="overallExperience">Overall Experience Summary</label>
+                <select id="overallExperience" name="overallExperience">
+                  <option value="">Select or let star rating set it</option>
+                  <option value="Excellent">Excellent</option>
+                  <option value="Very Good">Very Good</option>
+                  <option value="Good">Good</option>
+                  <option value="Fair">Fair</option>
+                  <option value="Poor">Poor</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="visitDate">Date of Visit / Service</label>
+                <input type="date" id="visitDate" name="visitDate">
+                <span class="field-error" id="visitDateError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="feedbackText">Written Feedback / Review <span class="required-mark">*</span></label>
+              <textarea id="feedbackText" name="feedbackText" rows="4" placeholder="Tell us about your experience, service quality, staff helpfulness, and suggestions..." required></textarea>
+              <span class="field-error" id="feedbackTextError"></span>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+              <button type="submit" id="submitBtn" class="btn btn-primary">
+                Submit Feedback
+              </button>
+              <button type="reset" id="resetBtn" class="btn btn-secondary">
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Helpful Side Info Panel -->
+        <aside style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">How ReviewSense Organizes Reviews</h3>
+            <p class="card-subtitle" style="margin-bottom:12px;">
+              Every review is automatically linked to a unique Business ID in Supabase.
+            </p>
+            <ul style="padding-left:18px; color:var(--navy-700); font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
+              <li><strong>Smart Normalization:</strong> <code>"ABC Restaurant"</code>, <code>"abc restaurant"</code>, and <code>"ABC   Restaurant"</code> all map to one company.</li>
+              <li><strong>Privacy Protected:</strong> Your email and phone number are stored safely and hidden from public review boards.</li>
+              <li><strong>Instant Analytics:</strong> Submitted reviews appear immediately in the Dashboard and Businesses directory.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; border: none;">
+            <span class="badge" style="background:rgba(255,255,255,0.15); color:#e2e8f0; margin-bottom:10px;">For Business Owners</span>
+            <h3 style="font-size:1.1rem; margin-bottom:8px;">Need a Custom Feedback QR Code?</h3>
+            <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:16px;">
+              Generate a scannable QR code for your restaurant, hotel, spa, or store that pre-fills your business name automatically.
+            </p>
+            <a href="qr-code.html" class="btn btn-primary btn-sm">Create Business QR Code</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 ReviewSense &mdash; Customer Review &amp; Feedback Management System</span>
+      <span>Built with HTML5, CSS3, Vanilla JS &amp; Supabase</span>
+    </div>
+  </footer>
+
+  <!-- Supabase JS SDK (UMD CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

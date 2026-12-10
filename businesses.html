@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewSense | Businesses Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span>ReviewSense</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="businesses.html" class="nav-link active">Businesses</a></li>
+        <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+        <li><a href="qr-code.html" class="nav-link">QR Code Generator</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="configBanner" class="alert alert-warning hidden" role="alert"></div>
+
+      <div class="page-header">
+        <div>
+          <h1>Registered Businesses</h1>
+          <p>Businesses are uniquely grouped by normalized name and foreign-key ID to prevent duplicates.</p>
+        </div>
+        <div class="page-header-actions">
+          <a href="index.html" class="btn btn-primary btn-sm">+ Submit Business Review</a>
+        </div>
+      </div>
+
+      <!-- Search and Category Filter -->
+      <section class="card" style="margin-bottom:24px;">
+        <div class="filter-bar" style="grid-template-columns: 1.5fr 1fr auto; margin-bottom:0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="businessSearchInput">Search Businesses</label>
+            <input type="search" id="businessSearchInput" placeholder="Search by company name...">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="categoryFilterSelect">Filter by Category</label>
+            <select id="categoryFilterSelect">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <button type="button" id="resetBusinessFiltersBtn" class="btn btn-secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- Businesses Grid -->
+      <div id="businessesStatus" class="card-subtitle" style="margin-bottom:14px;">Loading businesses...</div>
+      <section id="businessesGrid" class="businesses-grid"></section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 ReviewSense &mdash; Customer Review &amp; Feedback Management System</span>
+      <span>Built with HTML5, CSS3, Vanilla JS &amp; Supabase</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/businesses.js"></script>
+</body>
+</html>

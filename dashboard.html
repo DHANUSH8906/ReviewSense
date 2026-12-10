@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewSense | Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span>ReviewSense</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="businesses.html" class="nav-link">Businesses</a></li>
+        <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+        <li><a href="qr-code.html" class="nav-link">QR Code Generator</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="configBanner" class="alert alert-warning hidden" role="alert"></div>
+      <div id="dashboardAlert" class="alert hidden" role="alert"></div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1>Review Analytics Dashboard</h1>
+          <p>Monitor overall satisfaction, filter by business or star rating, and inspect rating distributions.</p>
+        </div>
+        <div class="page-header-actions">
+          <span id="adminStatusBadge" class="badge">Public Safe View</span>
+          <button type="button" id="adminAuthBtn" class="btn btn-secondary btn-sm">Admin Sign-In</button>
+          <button type="button" id="refreshDashboardBtn" class="btn btn-primary btn-sm">Refresh Data</button>
+        </div>
+      </div>
+
+      <!-- Overview Stat Cards -->
+      <section class="stats-grid" aria-label="Dashboard Overview Metrics">
+        <div class="stat-card">
+          <div class="stat-icon navy" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Total Businesses</div>
+            <div class="stat-value" id="statTotalBusinesses">0</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon indigo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Total Reviews</div>
+            <div class="stat-value" id="statTotalReviews">0</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon gold" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Average Star Rating</div>
+            <div class="stat-value" id="statAverageRating">0.0</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Total Customers</div>
+            <div class="stat-value" id="statTotalCustomers">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtering Controls -->
+      <section class="card" style="margin-bottom:24px;">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <h2 class="card-title">Filter &amp; Search Reviews</h2>
+            <p class="card-subtitle">Select a business to view its rating distribution and dedicated review summary.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" style="margin-bottom:0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="searchBusinessInput">Search Business or Keyword</label>
+            <input type="search" id="searchBusinessInput" placeholder="Type business name, customer, or keyword...">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filterBusinessSelect">Filter by Business</label>
+            <select id="filterBusinessSelect">
+              <option value="all">All Businesses</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filterRatingSelect">Filter by Star Rating</label>
+            <select id="filterRatingSelect">
+              <option value="all">All Ratings</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+          </div>
+
+          <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- Business Review Summary (Displays when a business is selected or overall summary) -->
+      <section class="card" id="businessSummarySection" style="margin-bottom:24px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="summaryBusinessTitle">Overall Rating Distribution</h2>
+            <p class="card-subtitle" id="summaryBusinessSubtitle">Select a specific business above to inspect its individual breakdown.</p>
+          </div>
+          <div id="summaryActions" class="hidden">
+            <a href="#" id="summaryQrLink" class="btn btn-secondary btn-sm">Generate QR for Business</a>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-score-box">
+            <div class="summary-big-rating" id="summaryAvgScore">0.0</div>
+            <div id="summaryAvgStars" style="margin:6px 0;"></div>
+            <div class="field-hint" id="summaryReviewCountText">Based on 0 reviews</div>
+          </div>
+
+          <div class="rating-bars" id="ratingDistributionBars">
+            <!-- Populated dynamically by dashboard.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Review Management Section -->
+      <section>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Customer Reviews</h2>
+            <p class="card-subtitle" id="reviewsCountLabel">Loading reviews from Supabase...</p>
+          </div>
+          <a href="index.html" class="btn btn-navy btn-sm">+ Add New Review</a>
+        </div>
+
+        <div id="dashboardReviewsList" class="reviews-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Optional Admin Sign-In Modal (for authenticated access to private customer contact info) -->
+  <div id="adminLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:12px;">
+        <h2 class="card-title" id="adminModalTitle">Admin Sign-In</h2>
+        <button type="button" id="closeAdminModalBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p class="card-subtitle" style="margin-bottom:16px;">
+        Sign in with your Supabase Auth admin account to view protected customer contact details (email &amp; phone).
+      </p>
+      <div id="adminModalError" class="alert alert-error hidden"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" required placeholder="admin@business.com">
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required placeholder="Enter password">
+        </div>
+        <button type="submit" id="adminSignInSubmit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 ReviewSense &mdash; Customer Review &amp; Feedback Management System</span>
+      <span>Built with HTML5, CSS3, Vanilla JS &amp; Supabase</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

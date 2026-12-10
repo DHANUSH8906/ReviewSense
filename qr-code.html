@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewSense | QR Code Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span>ReviewSense</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="businesses.html" class="nav-link">Businesses</a></li>
+        <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+        <li><a href="qr-code.html" class="nav-link active">QR Code Generator</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="configBanner" class="alert alert-warning hidden" role="alert"></div>
+      <div id="qrAlert" class="alert hidden" role="alert"></div>
+
+      <div class="page-header">
+        <div>
+          <h1>Business QR Code Generator</h1>
+          <p>Generate unique scannable QR codes that open the ReviewSense feedback form pre-filled for a business.</p>
+        </div>
+      </div>
+
+      <div class="qr-layout">
+        <!-- Left Panel: Business Selection & Controls -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">1. Select Business</h2>
+              <p class="card-subtitle">Choose an existing business from Supabase or enter a new business name.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="qrBusinessSelect">Registered Businesses (Supabase)</label>
+            <select id="qrBusinessSelect">
+              <option value="">-- Select a registered business --</option>
+            </select>
+            <span class="field-hint">Each business receives its own unique feedback URL containing its Business ID.</span>
+          </div>
+
+          <div style="text-align:center; margin:14px 0; color:var(--slate-500); font-size:0.85rem; font-weight:600;">
+            &mdash; OR REGISTER A NEW BUSINESS FOR QR CODE &mdash;
+          </div>
+
+          <form id="quickRegisterBusinessForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="newQrBusinessName">New Business Name</label>
+                <input type="text" id="newQrBusinessName" placeholder="e.g., Green Leaf Spa">
+              </div>
+              <div class="form-group">
+                <label for="newQrBusinessCategory">Category</label>
+                <select id="newQrBusinessCategory">
+                  <option value="Restaurant & Dining">Restaurant &amp; Dining</option>
+                  <option value="Hotel & Hospitality">Hotel &amp; Hospitality</option>
+                  <option value="Healthcare & Spa">Healthcare &amp; Spa</option>
+                  <option value="Retail & Electronics">Retail &amp; Electronics</option>
+                  <option value="Salon & Beauty">Salon &amp; Beauty</option>
+                  <option value="Education & Training">Education &amp; Training</option>
+                  <option value="Automotive">Automotive</option>
+                  <option value="Professional Services">Professional Services</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" id="generateCustomQrBtn" class="btn btn-navy" style="width:100%;">
+              Save Business &amp; Generate QR Code
+            </button>
+          </form>
+
+          <hr style="border:none; border-top:1px solid var(--slate-200); margin:20px 0;">
+
+          <div>
+            <h3 style="font-size:0.98rem; margin-bottom:10px;">Quick Business List</h3>
+            <div id="qrBusinessQuickList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          </div>
+        </section>
+
+        <!-- Right Panel: QR Preview & Download -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. QR Code Preview &amp; Download</h2>
+              <p class="card-subtitle">Customers who scan this QR code go directly to your pre-filled form.</p>
+            </div>
+          </div>
+
+          <div class="qr-preview-box">
+            <span class="badge badge-indigo" id="qrCategoryBadge">No Business Selected</span>
+            <h3 id="qrPosterTitle" style="margin-top:10px; font-size:1.25rem; color:var(--navy-900);">
+              Select a business to generate QR
+            </h3>
+            <p class="field-hint">Scan with any smartphone camera to leave a 5-star review</p>
+
+            <!-- QRCode.js renders inside this container -->
+            <div class="qr-canvas-wrapper" id="qrcodeContainer">
+              <span class="field-hint">QR code will appear here</span>
+            </div>
+
+            <div class="qr-url-box" id="qrTargetUrl">Waiting for business selection...</div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" id="downloadQrBtn" class="btn btn-primary" disabled>
+                Download PNG
+              </button>
+              <button type="button" id="copyQrUrlBtn" class="btn btn-secondary" disabled>
+                Copy Feedback Link
+              </button>
+              <a href="#" id="openQrLinkBtn" class="btn btn-secondary hidden" target="_blank" rel="noopener">
+                Test Form Link
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 ReviewSense &mdash; Customer Review &amp; Feedback Management System</span>
+      <span>Built with HTML5, CSS3, Vanilla JS &amp; Supabase</span>
+    </div>
+  </footer>
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/qrcode.js"></script>
+</body>
+</html>

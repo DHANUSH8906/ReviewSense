@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewSense | Customer Reviews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </span>
+        <span>ReviewSense</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="businesses.html" class="nav-link">Businesses</a></li>
+        <li><a href="reviews.html" class="nav-link active">Reviews</a></li>
+        <li><a href="qr-code.html" class="nav-link">QR Code Generator</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="configBanner" class="alert alert-warning hidden" role="alert"></div>
+
+      <div class="page-header">
+        <div>
+          <h1>All Customer Reviews</h1>
+          <p>Browse, filter, and sort all verified customer feedback records stored in Supabase.</p>
+        </div>
+        <div class="page-header-actions">
+          <a href="index.html" class="btn btn-primary btn-sm">+ Submit Feedback</a>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <section class="card" style="margin-bottom:24px;">
+        <div class="filter-bar" style="grid-template-columns: 1.4fr 1fr 1fr 1fr auto; margin-bottom:0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="reviewsSearchInput">Search Reviews</label>
+            <input type="search" id="reviewsSearchInput" placeholder="Search business, customer, or feedback...">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="reviewsBusinessFilter">Business</label>
+            <select id="reviewsBusinessFilter">
+              <option value="all">All Businesses</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="reviewsRatingFilter">Star Rating</label>
+            <select id="reviewsRatingFilter">
+              <option value="all">All Ratings</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="reviewsSortSelect">Sort By</label>
+            <select id="reviewsSortSelect">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="highest">Highest Rating</option>
+              <option value="lowest">Lowest Rating</option>
+            </select>
+          </div>
+
+          <button type="button" id="reviewsResetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- Filtered Summary Bar -->
+      <div class="card-header">
+        <div>
+          <span class="card-title" id="reviewsSummaryHeading">Showing Reviews</span>
+          <p class="card-subtitle" id="reviewsSummaryMeta">Loading from Supabase...</p>
+        </div>
+      </div>
+
+      <!-- Reviews List -->
+      <section id="reviewsContainer" class="reviews-grid"></section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>&copy; 2026 ReviewSense &mdash; Customer Review &amp; Feedback Management System</span>
+      <span>Built with HTML5, CSS3, Vanilla JS &amp; Supabase</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>
